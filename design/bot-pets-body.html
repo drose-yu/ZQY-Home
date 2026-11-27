@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>知其云 · 全身小宠设计稿</title>
+<style>
+  :root {
+    --ink: #17181a;
+    --ink-2: #57534e;
+    --brand: #e2571e;
+    --line: #e7e4dc;
+    --bg: #f4f1e9;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 40px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  }
+  header { max-width: 1200px; margin: 0 auto 30px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--brand); font-size: 12px; letter-spacing: .18em; }
+  .eyebrow::before { content: ""; width: 22px; height: 2px; background: var(--brand); }
+  h1 { margin: 12px 0 8px; font-size: 30px; letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+  .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .card {
+    padding: 26px 26px 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px -48px rgba(28, 24, 19, .45);
+  }
+  .stage { position: relative; display: grid; place-items: center; padding: 26px 0 30px; }
+  .stage .floor {
+    position: absolute; left: 50%; bottom: 22px; translate: -50% 0;
+    width: 118px; height: 12px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(28, 24, 19, .16), rgba(28, 24, 19, 0));
+  }
+  .stage svg { position: relative; width: 156px; height: 170px; }
+  .row { display: flex; gap: 14px; margin-bottom: 20px; }
+  .tile { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .tile .box { display: grid; place-items: center; width: 104px; height: 104px; border-radius: 16px; }
+  .tile.ivory .box { background: var(--bg); border: 1px solid var(--line); }
+  .tile.dark .box { background: #141517; }
+  .tile .cap { font-size: 10.5px; color: var(--ink-2); }
+  .tile.dark .cap { color: var(--ink-2); }
+  .shell {
+    display: grid; place-items: center;
+    width: 58px; height: 58px; border-radius: 50%;
+    background: #fff;
+    border: 1px solid rgba(23, 24, 26, .08);
+    box-shadow: 0 18px 40px -20px rgba(23, 18, 12, .45), 0 2px 8px rgba(23, 18, 12, .06);
+  }
+  .shell svg { width: 44px; height: 48px; }
+  .petbtn {
+    display: grid; place-items: center;
+    width: 72px; height: 72px;
+    padding: 0; border: 0; background: none;
+    filter:
+      drop-shadow(0 0 .9px #fff) drop-shadow(0 0 .9px #fff)
+      drop-shadow(0 9px 12px rgba(23, 18, 12, .32));
+    cursor: grab;
+  }
+  .petbtn svg { width: 60px; height: 66px; }
+  h2 { margin: 4px 0 6px; font-size: 18px; }
+  h2 span { color: var(--brand); margin-right: 8px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.8; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .tags li { padding: 4px 10px; border-radius: 999px; background: #f4f1e9; color: var(--ink-2); font-size: 11.5px; }
+  footer { max-width: 1200px; margin: 28px auto 0; color: var(--ink-2); font-size: 12.5px; line-height: 1.9; }
+  footer b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 860px) {
+    body { padding: 28px 18px 48px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">知其云 · 机器人浮标</p>
+  <h1>全身小宠 · 两个方向</h1>
+  <p>沿用你选中的 01 圈圈 Q 和 02 Z 尾猫，把半身图标补成完整的小家伙。每张卡片先看放大效果，再看三种实际尺寸：白圆底盘 58px、宠物本体 68px（浅底/深底）。</p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- A 圈圈 Q 全身 -->
+  <symbol id="petA" viewBox="0 0 44 48">
+    <path d="M29.6 35.4c5.8 1 8.8-3 7.0-7.0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M17.9 36.0v3.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M26.1 36.0v3.9" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M16.0 40.6h3.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M24.7 40.6h3.3" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+    <rect x="14.0" y="24.2" width="16.0" height="12.6" rx="6.3" fill="#fff" stroke="currentColor" stroke-width="2.3" />
+    <circle cx="22" cy="15.6" r="10.2" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+    <path d="M17.9 1.9h6.6l-5.2 4.7h6.6" fill="none" stroke="var(--brand)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="14.7" cy="18.7" r="1.0" fill="var(--brand)" opacity=".5" />
+    <circle cx="29.3" cy="18.7" r="1.0" fill="var(--brand)" opacity=".5" />
+    <circle cx="17.4" cy="14.8" r="1.6" fill="currentColor" />
+    <circle cx="26.6" cy="14.8" r="1.6" fill="currentColor" />
+    <path d="M19.5 18.5q2.5 1.9 5.0 0" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" />
+  </symbol>
+
+  <!-- B Z 尾猫 全身 -->
+  <symbol id="petB" viewBox="0 0 44 48">
+    <path d="M29.6 34.6c4.6 1 7-2.2 6.2-5.0-.6-2.2-3.0-2.8-4.2-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M15.0 22.4c-1.7 2.5-2.9 6.4-3.1 10-.1 2.9 1.4 5.0 4.4 5.0h10.4c3 0 4.5-2.1 4.4-5-.2-3.6-1.4-7.5-3.1-10" fill="#fff" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+    <ellipse cx="18.6" cy="36.0" rx="1.7" ry="2.1" fill="#fff" stroke="currentColor" stroke-width="1.6" />
+    <ellipse cx="24.4" cy="36.0" rx="1.7" ry="2.1" fill="#fff" stroke="currentColor" stroke-width="1.6" />
+    <path d="M14.7 7.7 13.2 2.6l5.3 2.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M28.3 7.7 29.8 2.6l-5.3 2.8z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+    <path d="M14.9 6.9l-.7-2.3 2.2 1.2z" fill="var(--brand)" opacity=".9" />
+    <path d="M28.1 6.9l.7-2.3-2.2 1.2z" fill="var(--brand)" opacity=".9" />
+    <circle cx="21.5" cy="14.5" r="8.8" fill="#fff" stroke="currentColor" stroke-width="2.4" />
+    <circle cx="18.1" cy="12.5" r="1.4" fill="currentColor" />
+    <circle cx="24.9" cy="12.5" r="1.4" fill="currentColor" />
+    <path d="M19.4 16.0h4.2l-4.2 2.7h4.2" fill="none" stroke="var(--brand)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M16.1 23.9q5.4 2 10.8 0" fill="none" stroke="var(--brand)" stroke-width="1.7" stroke-linecap="round" />
+  </symbol>
+</svg>
+
+<main class="grid">
+  <section class="card">
+    <div class="stage">
+      <span class="floor"></span>
+      <svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petA" /></svg>
+    </div>
+    <div class="row">
+      <div class="tile ivory">
+        <span class="box"><span class="shell"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petA" /></svg></span></span>
+        <span class="cap">白圆底盘 58</span>
+      </div>
+      <div class="tile ivory">
+        <span class="box"><button class="petbtn" type="button" aria-label="圈圈 Q 全身宠物"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petA" /></svg></button></span>
+        <span class="cap">本体 68 · 浅底</span>
+      </div>
+      <div class="tile dark">
+        <span class="box"><button class="petbtn" type="button" aria-label="圈圈 Q 全身宠物"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petA" /></svg></button></span>
+        <span class="cap">本体 68 · 深底</span>
+      </div>
+    </div>
+    <h2><span>A</span>圈圈 Q · 全身</h2>
+    <p>圆环脑袋、头顶橙色 Z 呆毛、身体短短的，两条小短腿；Q 尾从身后卷出来。白填充加深色描边，深色 Hero 上也清楚。</p>
+    <ul class="tags"><li>圆环头</li><li>Z 呆毛</li><li>Q 卷尾</li><li>小短腿</li></ul>
+  </section>
+
+  <section class="card">
+    <div class="stage">
+      <span class="floor"></span>
+      <svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petB" /></svg>
+    </div>
+    <div class="row">
+      <div class="tile ivory">
+        <span class="box"><span class="shell"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petB" /></svg></span></span>
+        <span class="cap">白圆底盘 58</span>
+      </div>
+      <div class="tile ivory">
+        <span class="box"><button class="petbtn" type="button" aria-label="Z 尾猫全身宠物"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petB" /></svg></button></span>
+        <span class="cap">本体 68 · 浅底</span>
+      </div>
+      <div class="tile dark">
+        <span class="box"><button class="petbtn" type="button" aria-label="Z 尾猫全身宠物"><svg viewBox="0 0 44 48" style="color:#17181a"><use href="#petB" /></svg></button></span>
+        <span class="cap">本体 68 · 深底</span>
+      </div>
+    </div>
+    <h2><span>B</span>Z 尾猫 · 全身</h2>
+    <p>坐姿小猫：Z 折角耳朵、橙色 Z 嘴和围巾，前爪收在身前，Q 尾从右侧绕出来。最像“宠物”的一版，适合直接蹲在页面角落。</p>
+    <ul class="tags"><li>Z 折角耳朵</li><li>Z 嘴</li><li>坐姿前爪</li><li>Q 卷尾</li></ul>
+  </section>
+</main>
+
+<footer>
+  <b>图标填充：</b>全身都用白色填充 + 2.3 描边，放在深色 Hero 或浅色正文上都清楚；本体模式只给容器加柔和投影，不加底盘。<br />
+  <b>交互不变：</b>按住拖动、松手记忆位置、点一下弹气泡；选中后可加眨眼、摇尾、招手循环等小动效。
+</footer>
+</body>
+</html>

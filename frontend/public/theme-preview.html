@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>知其云 · 配色方案预览</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    color: #0f172a;
+    background: #e9edf3;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- 三套配色 ---------- */
+  body.theme-a {
+    --dark: #0c111d;
+    --dark-2: #141924;
+    --page: #f4f6f9;
+    --card: #ffffff;
+    --line: #e4e7ec;
+    --ink: #111827;
+    --ink-2: #4b5563;
+    --ink-3: #98a2b3;
+    --accent: #2563eb;
+    --accent-ink: #1d4ed8;
+    --accent-soft: #ebf1ff;
+    --accent-2: #f59e0b;
+    --card-tint: #f7f9fc;
+  }
+  body.theme-b {
+    --dark: #0a1628;
+    --dark-2: #0f1f37;
+    --page: #f5f8fc;
+    --card: #ffffff;
+    --line: #dce6f2;
+    --ink: #0f172a;
+    --ink-2: #475467;
+    --ink-3: #8fa0b5;
+    --accent: #0ea5e9;
+    --accent-ink: #0369a1;
+    --accent-soft: #e6f6fd;
+    --accent-2: #22d3ee;
+    --card-tint: #f2f8fd;
+  }
+  body.theme-c {
+    --dark: #16181d;
+    --dark-2: #202329;
+    --page: #fafaf7;
+    --card: #ffffff;
+    --line: #e7e4dc;
+    --ink: #17181a;
+    --ink-2: #57534e;
+    --ink-3: #a19a8e;
+    --accent: #e2571e;
+    --accent-ink: #b84512;
+    --accent-soft: #fdeee7;
+    --accent-2: #8a8578;
+    --card-tint: #f7f6f1;
+  }
+
+  .switcher {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(13, 17, 23, 0.92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+  }
+  .switcher__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 22px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 14px 28px;
+  }
+  .switcher strong { font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs button {
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    font: inherit;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tabs button:hover { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+  .tabs button.is-on { background: #fff; border-color: #fff; color: #10141b; font-weight: 600; }
+  .hint { margin: 0; font-size: 11.5px; color: rgba(255, 255, 255, 0.45); }
+
+  .stage { max-width: 1240px; margin: 26px auto 60px; padding: 0 28px; }
+  .frame {
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--page);
+    box-shadow: 0 30px 80px -40px rgba(9, 15, 30, 0.5);
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .utility {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 38px;
+    padding: 0 34px;
+    background: var(--dark);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+  .utility b { color: #fff; font-weight: 600; letter-spacing: 0.1em; }
+  .utility span { color: var(--accent-2); }
+
+  /* ---------- 导航 ---------- */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    height: 74px;
+    padding: 0 34px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--ink); }
+  .logo i {
+    display: grid;
+    place-items: center;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    background: var(--dark);
+    color: #fff;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .menu { display: flex; gap: 26px; margin-left: 12px; font-size: 13.5px; color: var(--ink-2); }
+  .menu b { color: var(--accent); font-weight: 600; position: relative; }
+  .menu b::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -26px;
+    height: 2px;
+    background: var(--accent);
+  }
+  .nav .cta {
+    margin-left: auto;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 360px;
+    padding: 48px 54px;
+    background:
+      linear-gradient(180deg, rgba(4, 8, 16, 0.62) 0%, rgba(4, 8, 16, 0) 24%),
+      linear-gradient(90deg, transparent 26%, rgba(4, 8, 16, 0.5) 54%, var(--dark) 92%),
+      url('images/hero-wall.webp') 90% 46% / cover no-repeat,
+      var(--dark);
+    overflow: hidden;
+  }
+  .hero__mark {
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    width: 190px; height: 190px;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+  .hero__mark::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+    border-radius: 50%;
+  }
+  .hero__copy { position: relative; margin-left: auto; max-width: 470px; color: #fff; }
+  .hero__copy p {
+    margin: 0 0 14px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .hero__copy h1 { margin: 0; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.16; letter-spacing: -0.02em; }
+  .hero__copy h1 em { font-style: normal; color: var(--accent-2); }
+  .hero__copy small {
+    display: block;
+    margin-top: 14px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.66);
+  }
+  .hero__btns { display: flex; gap: 12px; margin-top: 22px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn--solid { background: var(--accent); color: #fff; }
+  .btn--ghost { border: 1px solid rgba(255, 255, 255, 0.32); color: #fff; }
+
+  /* ---------- 内容区 ---------- */
+  .section { padding: 42px 54px 48px; background: var(--page); }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--accent); }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+  .sec-head h2 { margin: 8px 0 0; font-size: 26px; letter-spacing: -0.01em; color: var(--ink); }
+  .sec-head p { margin: 0; max-width: 360px; font-size: 13px; color: var(--ink-2); }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+  }
+  .card__photo { height: 118px; background: #dfe7f4; overflow: hidden; }
+  .card__photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.92); }
+  .card__body { padding: 18px 20px 20px; }
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tag--warm { background: color-mix(in srgb, var(--accent-2) 16%, #fff); color: color-mix(in srgb, var(--accent-2) 70%, #35230b); }
+  .card h3 { margin: 10px 0 6px; font-size: 16px; color: var(--ink); }
+  .card p { margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+  .more { display: inline-flex; gap: 6px; margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--accent); }
+
+  /* 重点卡：深浅撞色 */
+  .card--feature { background: var(--dark); border-color: var(--dark); }
+  .card--feature h3 { color: #fff; }
+  .card--feature p { color: rgba(255, 255, 255, 0.62); }
+  .card--feature .tag { background: rgba(255, 255, 255, 0.1); color: var(--accent-2); }
+  .card--feature .more { color: var(--accent-2); }
+  .card__photo--flat {
+    height: 118px;
+    background:
+      radial-gradient(220px 140px at 78% 20%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 70%),
+      radial-gradient(240px 160px at 20% 90%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 72%),
+      var(--dark-2);
+  }
+
+  /* 按钮行 */
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+  }
+  .actions .btn--solid { background: var(--accent); }
+  .actions .btn--ghost { border-color: var(--line); color: var(--ink); }
+  .actions .step {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+
+  /* ---------- 页脚 ---------- */
+  .footer {
+    position: relative;
+    overflow: hidden;
+    padding: 34px 54px 26px;
+    background:
+      radial-gradient(600px 320px at 8% -10%, color-mix(in srgb, var(--accent) 32%, transparent), transparent 62%),
+      radial-gradient(520px 300px at 92% 4%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 66%),
+      linear-gradient(158deg, var(--dark) 0%, var(--dark-2) 100%);
+    color: rgba(255, 255, 255, 0.7);
+  }
+  .footer__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 2fr 1fr 1fr 1.2fr; gap: 34px; }
+  .footer h4 { margin: 0 0 12px; font-size: 11px; letter-spacing: 0.16em; color: rgba(255, 255, 255, 0.42); font-weight: 600; }
+  .footer a { display: block; margin-top: 8px; font-size: 12.5px; color: rgba(255, 255, 255, 0.72); text-decoration: none; }
+  .footer .brandline { color: #fff; font-size: 15px; font-weight: 600; }
+  .footer .brandline small { display: block; margin-top: 3px; font-size: 10px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.42); }
+  .footer .phone { margin-top: 14px; font-size: 20px; font-weight: 600; color: #fff; }
+  .footer .mini { margin-top: 4px; font-size: 11.5px; color: rgba(255, 255, 255, 0.5); }
+  .footer .pill {
+    display: inline-flex;
+    margin-top: 14px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .footer__waves { position: absolute; left: 0; right: 0; bottom: -6px; height: 90px; opacity: 0.9; }
+  .footer__waves svg { width: 100%; height: 100%; }
+  .wave { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 160 60; animation: flow 8s linear infinite; }
+  .wave--1 { stroke: color-mix(in srgb, var(--accent) 80%, #fff); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--accent) 55%, transparent)); }
+  .wave--2 { stroke: color-mix(in srgb, var(--accent-2) 55%, transparent); stroke-dasharray: 110 80; animation-duration: 11s; animation-direction: reverse; }
+  .wave--3 { stroke: rgba(255, 255, 255, 0.3); stroke-dasharray: 60 110; animation-duration: 15s; }
+  @keyframes flow { to { stroke-dashoffset: -560; } }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .swatches li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 11px;
+    color: var(--ink-2);
+  }
+  .swatches i { width: 20px; height: 20px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.08); }
+
+  .note {
+    max-width: 1180px;
+    margin: 16px auto 0;
+    padding: 0 28px;
+    font-size: 12px;
+    color: #5b6472;
+  }
+
+  @media (max-width: 900px) {
+    .hero { padding: 36px 28px; }
+    .hero__mark { display: none; }
+    .hero__copy { margin: 0; }
+    .section { padding: 30px 28px; }
+    .cards { grid-template-columns: 1fr; }
+    .footer { padding: 28px; }
+    .footer__grid { grid-template-columns: 1fr 1fr; }
+    .nav .menu { display: none; }
+  }
+</style>
+</head>
+<body class="theme-a">
+
+<div class="switcher">
+  <div class="switcher__inner">
+    <strong>知其云 · 配色方案预览</strong>
+    <div class="tabs" role="group" aria-label="切换配色">
+      <button type="button" data-theme="theme-a" class="is-on" aria-pressed="true">A 石墨黑 + 钴蓝</button>
+      <button type="button" data-theme="theme-b" aria-pressed="false">B 深海军蓝 + 电光青</button>
+      <button type="button" data-theme="theme-c" aria-pressed="false">C 炭黑 + 象牙白 + 信号橙</button>
+    </div>
+    <p class="hint">同一套页面结构，只换整套颜色，点按钮对比</p>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="frame">
+    <div class="utility">
+      <span>服务与监督热线 <b>400-000-0000</b></span>
+      <span>杭州 · 机器视觉与工业 AI</span>
+    </div>
+
+    <header class="nav">
+      <div class="logo"><i>知</i> 杭州知其云信息技术有限公司</div>
+      <nav class="menu">
+        <b>产品与方案</b><span>场景示例</span><span>关于我们</span><span>联系我们</span>
+      </nav>
+      <span class="cta">预约沟通</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero__mark">知</div>
+      <div class="hero__copy">
+        <p>Industrial AI · Zhejiang Hangzhou</p>
+        <h1>让现场<br /><em>自己会判断</em></h1>
+        <small>视觉、机器人与 AI 智能体，从现场问题出发，做能长期运行的系统</small>
+        <div class="hero__btns">
+          <span class="btn btn--solid">产品与方案 →</span>
+          <span class="btn btn--ghost">预约沟通</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">场景示例</p>
+          <h2>先看问题，再看方案</h2>
+        </div>
+        <p>每个场景按“现场问题 → 我们的做法 → 带来的变化”拆解，方便判断是否与你的现场相似</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__photo"><img src="images/scene-line.webp" alt="" /></div>
+          <div class="card__body">
+            <span class="tag">智能制造</span>
+            <h3>产线视觉质检</h3>
+            <p>在高速节拍下识别表面缺陷，把判定结果直接回给 PLC，减少人工复检</p>
+            <span class="more">了解场景 →</span>
+          </div>
+        </article>
+
+        <article class="card card--feature">
+          <div class="card__photo card__photo--flat"></div>
+          <div class="card__body">
+            <span class="tag">重点场景</span>
+            <h3>园区安全智能体</h3>
+            <p>多路视频统一接入，事件按规则分级推送，值班人员只看需要处理的那几条</p>
+            <span class="more">了解场景 →</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__photo"><img src="images/scene-power.webp" alt="" /></div>
+          <div class="card__body">
+            <span class="tag tag--warm">电力能源</span>
+            <h3>变电站远程巡检</h3>
+            <p>机器人按任务路线巡检，仪表读数自动回传，异常项当天生成工单</p>
+            <span class="more">了解场景 →</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="actions">
+        <span class="btn btn--solid">预约现场评估</span>
+        <span class="btn btn--ghost">下载方案介绍</span>
+        <span class="step">01 / 现场 &nbsp; 02 / 方案 &nbsp; 03 / 部署</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__grid">
+        <div>
+          <div class="brandline">杭州知其云信息技术有限公司<small>HANGZHOU ZHIQIYUN INFORMATION TECHNOLOGY CO., LTD.</small></div>
+          <div class="phone">0571-0000 0000</div>
+          <div class="mini">浙江省杭州市 · 工作日 9:00 – 18:00</div>
+        </div>
+        <div>
+          <h4>业务方向</h4>
+          <a>机器视觉</a><a>机器人应用</a><a>AI 智能体</a><a>全栈开发</a>
+        </div>
+        <div>
+          <h4>快速导航</h4>
+          <a>首页</a><a>产品与方案</a><a>场景示例</a><a>关于我们</a>
+        </div>
+        <div>
+          <h4>开始合作</h4>
+          <div class="mini" style="margin-top:0">告诉我们你的现场与约束，我们先给方案，再谈产品</div>
+          <a class="pill">预约沟通 →</a>
+        </div>
+      </div>
+      <div class="footer__waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path class="wave wave--1" d="M-40 66C180 40 360 92 660 66S1080 34 1480 62" />
+          <path class="wave wave--2" d="M-40 84C200 58 430 104 740 78S1140 50 1480 80" />
+          <path class="wave wave--3" d="M-40 102C240 80 520 116 830 96S1180 68 1480 96" />
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <ul class="swatches" id="swatches"></ul>
+  <p class="note">A：石墨黑 + 钴蓝，工业软件气质，深浅卡交替最硬朗；B：深海军蓝 + 电光青，最接近现在，改动最小；C：炭黑 + 象牙白 + 信号橙，辨识度最高，橙色只做点缀。</p>
+</div>
+
+<script>
+  const palettes = {
+    'theme-a': { name: 'A 石墨黑 + 钴蓝', colors: [['#0C111D', '深石墨'], ['#F4F6F9', '页面灰'], ['#2563EB', '钴蓝'], ['#F59E0B', '琥珀']] },
+    'theme-b': { name: 'B 深海军蓝 + 电光青', colors: [['#0A1628', '深海军蓝'], ['#F5F8FC', '页面灰'], ['#0EA5E9', '电光青'], ['#22D3EE', '青绿']] },
+    'theme-c': { name: 'C 炭黑 + 象牙白 + 信号橙', colors: [['#16181D', '炭黑'], ['#FAFAF7', '象牙白'], ['#E2571E', '信号橙'], ['#8A8578', '暖灰']] }
+  };
+  const buttons = document.querySelectorAll('.tabs button');
+  const swatches = document.getElementById('swatches');
+
+  function render(theme) {
+    document.body.className = theme;
+    buttons.forEach((b) => {
+      const on = b.dataset.theme === theme;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    swatches.innerHTML = palettes[theme].colors
+      .map(([hex, label]) => `<li><i style="background:${hex}"></i>${label} <b style="font-weight:600;color:#111827">${hex}</b></li>`)
+      .join('');
+  }
+
+  buttons.forEach((b) => b.addEventListener('click', () => render(b.dataset.theme)));
+  render('theme-a');
+</script>
+</body>
+</html>

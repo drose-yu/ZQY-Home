@@ -1,0 +1,79 @@
+{
+  "version": "4.3.3",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "review_status": "pending",
+      "label": "机柜",
+      "score": null,
+      "points": [
+        [
+          0.0,
+          308.27224998725814
+        ],
+        [
+          66.02451074486856,
+          321.1900890460368
+        ],
+        [
+          367.85706554184986,
+          186.80273726738085
+        ],
+        [
+          367.13841660185705,
+          65.35106640859553
+        ],
+        [
+          91.89587258460983,
+          0.6726618092424133
+        ],
+        [
+          0.0,
+          0.6726618092424133
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "polygon",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "积水",
+      "score": null,
+      "points": [
+        [
+          82.55343636470326,
+          319.03414222605835
+        ],
+        [
+          370.0130123618282,
+          192.55192878732333
+        ],
+        [
+          410.9760019414186,
+          196.86382242728024
+        ],
+        [
+          181.00834114371855,
+          337.7190146658715
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "polygon",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "R-C.jpg",
+  "imageData": null,
+  "imageHeight": 450,
+  "imageWidth": 600
+}

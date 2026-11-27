@@ -1,0 +1,649 @@
+{
+  "version": "4.3.3",
+  "flags": {},
+  "checked": false,
+  "shapes": [
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          133.43516561216381,
+          12.627748418245659
+        ],
+        [
+          184.86016561216383,
+          12.627748418245659
+        ],
+        [
+          184.86016561216383,
+          67.83399841824567
+        ],
+        [
+          133.43516561216381,
+          67.83399841824567
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          249.14141561216385,
+          22.45899841824567
+        ],
+        [
+          298.29766561216377,
+          22.45899841824567
+        ],
+        [
+          298.29766561216377,
+          74.64024841824569
+        ],
+        [
+          249.14141561216385,
+          74.64024841824569
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          361.82266561216386,
+          27.75274841824566
+        ],
+        [
+          407.19766561216386,
+          27.75274841824566
+        ],
+        [
+          407.19766561216386,
+          79.93399841824566
+        ],
+        [
+          361.82266561216386,
+          79.93399841824566
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          465.4289156121638,
+          36.07149841824565
+        ],
+        [
+          515.3414156121638,
+          36.07149841824565
+        ],
+        [
+          515.3414156121638,
+          89.76524841824568
+        ],
+        [
+          465.4289156121638,
+          89.76524841824568
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          131.92266561216385,
+          122.28399841824569
+        ],
+        [
+          185.61641561216382,
+          122.28399841824569
+        ],
+        [
+          185.61641561216382,
+          175.22149841824566
+        ],
+        [
+          131.92266561216385,
+          175.22149841824566
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          247.62891561216387,
+          127.57774841824568
+        ],
+        [
+          299.8101656121638,
+          127.57774841824568
+        ],
+        [
+          299.8101656121638,
+          180.5152484182457
+        ],
+        [
+          247.62891561216387,
+          180.5152484182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          364.84766561216384,
+          130.60274841824568
+        ],
+        [
+          412.4914156121638,
+          130.60274841824568
+        ],
+        [
+          412.4914156121638,
+          182.78399841824566
+        ],
+        [
+          364.84766561216384,
+          182.78399841824566
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          468.4539156121639,
+          139.67774841824567
+        ],
+        [
+          519.1226656121638,
+          139.67774841824567
+        ],
+        [
+          519.1226656121638,
+          185.05274841824567
+        ],
+        [
+          468.4539156121639,
+          185.05274841824567
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          128.89766561216382,
+          234.9652484182457
+        ],
+        [
+          183.3476656121638,
+          234.9652484182457
+        ],
+        [
+          183.3476656121638,
+          287.14649841824576
+        ],
+        [
+          128.89766561216382,
+          287.14649841824576
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          244.60391561216383,
+          238.7464984182457
+        ],
+        [
+          304.34766561216384,
+          238.7464984182457
+        ],
+        [
+          304.34766561216384,
+          293.1964984182457
+        ],
+        [
+          244.60391561216383,
+          293.1964984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          369.38516561216386,
+          244.04024841824568
+        ],
+        [
+          416.2726656121638,
+          244.04024841824568
+        ],
+        [
+          416.2726656121638,
+          293.1964984182457
+        ],
+        [
+          369.38516561216386,
+          293.1964984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          474.50391561216384,
+          245.55274841824567
+        ],
+        [
+          531.9789156121639,
+          245.55274841824567
+        ],
+        [
+          531.9789156121639,
+          292.4402484182457
+        ],
+        [
+          474.50391561216384,
+          292.4402484182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          129.65391561216384,
+          350.67149841824573
+        ],
+        [
+          178.81016561216384,
+          350.67149841824573
+        ],
+        [
+          178.81016561216384,
+          404.36524841824576
+        ],
+        [
+          129.65391561216384,
+          404.36524841824576
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          249.14141561216385,
+          354.45274841824573
+        ],
+        [
+          304.34766561216384,
+          354.45274841824573
+        ],
+        [
+          304.34766561216384,
+          405.8777484182457
+        ],
+        [
+          249.14141561216385,
+          405.8777484182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          368.62891561216384,
+          351.42774841824576
+        ],
+        [
+          422.32266561216386,
+          351.42774841824576
+        ],
+        [
+          422.32266561216386,
+          406.6339984182457
+        ],
+        [
+          368.62891561216384,
+          406.6339984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          479.04141561216386,
+          356.7214984182457
+        ],
+        [
+          536.5164156121639,
+          356.7214984182457
+        ],
+        [
+          536.5164156121639,
+          401.34024841824566
+        ],
+        [
+          479.04141561216386,
+          401.34024841824566
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          128.89766561216382,
+          476.20899841824576
+        ],
+        [
+          178.81016561216384,
+          476.20899841824576
+        ],
+        [
+          178.81016561216384,
+          528.3902484182457
+        ],
+        [
+          128.89766561216382,
+          528.3902484182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          249.14141561216385,
+          474.6964984182457
+        ],
+        [
+          307.3726656121638,
+          474.6964984182457
+        ],
+        [
+          307.3726656121638,
+          527.6339984182457
+        ],
+        [
+          249.14141561216385,
+          527.6339984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          370.8976656121638,
+          476.20899841824576
+        ],
+        [
+          425.34766561216384,
+          476.20899841824576
+        ],
+        [
+          425.34766561216384,
+          527.6339984182457
+        ],
+        [
+          370.8976656121638,
+          527.6339984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯",
+      "score": null,
+      "points": [
+        [
+          488.1164156121639,
+          470.1589984182457
+        ],
+        [
+          543.3226656121639,
+          470.1589984182457
+        ],
+        [
+          543.3226656121639,
+          524.6089984182457
+        ],
+        [
+          488.1164156121639,
+          524.6089984182457
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "rectangle",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    },
+    {
+      "review_status": "pending",
+      "label": "指示灯面板",
+      "score": null,
+      "points": [
+        [
+          3.3736942494754203,
+          8.379578606848895
+        ],
+        [
+          3.3736942494754203,
+          552.841766106849
+        ],
+        [
+          115.08682281405885,
+          553.0
+        ],
+        [
+          649.3991057622256,
+          553.0
+        ],
+        [
+          643.0323294464362,
+          0.0
+        ],
+        [
+          1.0883546294257322,
+          0.0
+        ]
+      ],
+      "group_id": null,
+      "description": "",
+      "difficult": false,
+      "shape_type": "polygon",
+      "flags": {},
+      "attributes": {},
+      "kie_linking": []
+    }
+  ],
+  "imagePath": "v2-c909ef9ae15de0d91f2ccf870d3f30a2_720w.jpg",
+  "imageData": null,
+  "imageHeight": 553,
+  "imageWidth": 650
+}

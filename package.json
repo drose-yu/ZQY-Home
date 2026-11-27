@@ -1,0 +1,20 @@
+{
+  "name": "zhiqi-cloud-site",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "npm run dev -w frontend",
+    "dev:api": "npm run dev -w backend",
+    "build": "npm run build -w frontend",
+    "start:api": "npm run start -w backend",
+    "serve": "npm run build && npm run start:api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

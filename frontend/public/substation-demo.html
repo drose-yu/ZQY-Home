@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>变电站无人巡检 · 示例子模块效果</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 34px 28px 64px;
+    background: #fafaf7;
+    color: #17181a;
+    font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    line-height: 1.7;
+  }
+  .page { max-width: 1240px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 23px; letter-spacing: -0.01em; }
+  .sub { margin: 8px 0 0; font-size: 13px; color: #57534e; }
+  .sub b { color: #b84512; }
+  h2 { margin: 38px 0 14px; font-size: 18px; }
+  h2 span {
+    display: inline-grid;
+    place-items: center;
+    width: 26px; height: 26px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: #17181a;
+    color: #fff;
+    font-size: 13px;
+    vertical-align: 2px;
+  }
+  .note { margin: 10px 0 0; font-size: 12.5px; color: #57534e; }
+
+  /* 首屏 */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 300px;
+    overflow: hidden;
+    border-radius: 16px;
+    background:
+      linear-gradient(90deg, rgba(250,247,240,.88) 0%, rgba(250,247,240,.72) 38%, rgba(250,247,240,.38) 72%, rgba(250,247,240,.16) 100%),
+      url('images/substation/01.webp') center 55% / cover no-repeat,
+      #f4f0e7;
+    box-shadow: 0 20px 50px -40px rgba(23,24,26,.45);
+  }
+  .hero__copy { padding: 40px 46px; max-width: 52%; }
+  .hero__eyebrow {
+    margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: #b84512;
+  }
+  .hero__eyebrow::before {
+    content: ''; display: inline-block; width: 16px; height: 2px; margin-right: 7px;
+    vertical-align: middle; background: #e2571e;
+  }
+  .hero h3 { margin: 8px 0 0; font-size: 34px; letter-spacing: -0.02em; }
+  .hero p { margin: 8px 0 0; font-size: 13.5px; color: #57534e; }
+  .hero .btns { display: flex; gap: 10px; margin-top: 18px; }
+  .btn {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 18px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  }
+  .btn--solid { background: #e2571e; color: #fff; }
+  .btn--ghost { background: #fff; border: 1px solid #e7e4dc; color: #17181a; }
+
+  /* 照片区 */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 190px;
+    gap: 12px;
+  }
+  .shot {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e8e4da;
+  }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shot--wide { grid-column: span 2; grid-row: span 2; }
+  .shot figcaption {
+    position: absolute; left: 10px; bottom: 10px;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(18,17,15,.66); color: rgba(255,255,255,.9);
+    font-size: 10.5px; letter-spacing: .04em;
+  }
+
+  /* 标注示例 */
+  .annot { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: start; }
+  .annot img {
+    width: 100%; display: block; border-radius: 14px;
+    box-shadow: 0 20px 50px -40px rgba(23,24,26,.5);
+  }
+  .annot__list { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  .annot__list li {
+    display: grid; grid-template-columns: 30px 1fr; gap: 10px;
+    padding: 12px 14px; border: 1px solid #e9e3d6; border-radius: 12px; background: #fff;
+  }
+  .annot__list b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #e2571e; color: #fff; font-size: 13px; }
+  .annot__list strong { display: block; font-size: 14px; }
+  .annot__list small { display: block; color: #57534e; font-size: 12px; }
+  .rules { margin: 16px 0 0; padding: 0 0 0 18px; font-size: 13px; color: #57534e; }
+  .rules li { margin-bottom: 6px; }
+
+  /* 交付说明 */
+  .deliver {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px;
+  }
+  .panel {
+    padding: 18px 20px; border: 1px solid #e9e3d6; border-radius: 14px; background: #fff;
+  }
+  .panel h4 { margin: 0 0 8px; font-size: 14px; }
+  .panel ul { margin: 0; padding-left: 18px; color: #57534e; font-size: 12.5px; }
+  .panel li { margin-bottom: 4px; }
+  .panel code { padding: 1px 5px; border-radius: 4px; background: #f3efe6; font-size: 11.5px; }
+
+  .foot { margin-top: 30px; font-size: 11.5px; color: #8d8678; }
+
+  @media (max-width: 900px) {
+    .hero__copy { max-width: 80%; padding: 30px; }
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+    .annot { grid-template-columns: 1fr; }
+    .deliver { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>变电站无人巡检 · 示例子模块效果</h1>
+  <p class="sub">5 张 CC0 原图都放进来，另找了一张站区全景（06）专门做标注。<b>只标 1 张</b>（方案示意），其余保持原图。</p>
+
+  <h2><span>1</span>首屏：用开关场那张（01）</h2>
+  <div class="hero">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">场景 01 · 电力能源</p>
+      <h3>变电站无人巡检</h3>
+      <p>夜间与恶劣天气下人工巡检强度高，数据回传不及时</p>
+      <div class="btns">
+        <span class="btn btn--solid">聊聊这个场景</span>
+        <span class="btn btn--ghost">返回场景示例</span>
+      </div>
+    </div>
+  </div>
+  <p class="note">首屏保持原图颜色，只在文字区盖暖白渐变；照片主体（构架、设备区）不被整张压暗。</p>
+
+  <h2><span>2</span>现场照片区：5 张全部用上</h2>
+  <div class="gallery">
+    <figure class="shot shot--wide">
+      <img src="images/substation/01.webp" alt="户外开关场" />
+      <figcaption>01 户外开关场</figcaption>
+    </figure>
+    <figure class="shot"><img src="images/substation/02.webp" alt="变压器与构架" /><figcaption>02 变压器与构架</figcaption></figure>
+    <figure class="shot"><img src="images/substation/03.webp" alt="主变特写" /><figcaption>03 主变特写</figcaption></figure>
+    <figure class="shot"><img src="images/substation/04.webp" alt="门架与输电塔" /><figcaption>04 门架与输电塔</figcaption></figure>
+    <figure class="shot"><img src="images/substation/05.webp" alt="变电站全景" /><figcaption>05 全景航拍</figcaption></figure>
+  </div>
+  <p class="note">原图直出，不调色、不裁掉主体；照片区只做圆角和说明小标签，不再是网站正文的那种大段文字。</p>
+
+  <h2><span>3</span>方案示意：用站区全景（06）标区域，不点虚构设备</h2>
+  <p class="note">这张正门视角能同时看到开关场、控制室、围栏和出线，最适合讲解。照片里没有我们的相机和机器人，所以：① 标相机覆盖区域、② 指真实控制室（边缘盒放这里）、③ 标站内巡检通道、④ 指出线侧。真实设备点位只在你们自己的现场实拍图上标。</p>
+  <div class="annot">
+    <img src="images/substation/annotated.webp" alt="变电站无人巡检方案示意" />
+    <div>
+      <ul class="annot__list">
+        <li><b>1</b><div><strong>感知覆盖区</strong><small>相机看主变与开关设备，不画假相机</small></div></li>
+        <li><b>2</b><div><strong>站房 / 控制室</strong><small>边缘盒放现成房间，平台从这里接入</small></div></li>
+        <li><b>3</b><div><strong>机器人巡检通道</strong><small>沿站内设备前通道走</small></div></li>
+        <li><b>4</b><div><strong>线路侧 / 出线</strong><small>巡检覆盖到出线为止</small></div></li>
+      </ul>
+      <ul class="rules">
+        <li><b style="color:#e2571e">橙色</b> = 相机覆盖区，<b style="color:#2f6fed">蓝色</b> = 机器人通道，灰色 = 站房/线路边界</li>
+        <li>区域用虚线框，通道用虚线，颜色分清用途</li>
+        <li>标签用深色胶囊 + 同色编号，细引线指向真实位置</li>
+        <li>不标客户原有铭牌、型号、品牌 logo；左上角保留「方案示意」</li>
+      </ul>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <h4>另一种更稳的做法：照片保持干净，方案放到图外</h4>
+    <ul>
+      <li>现场感知（相机 / 机器人）→ 边缘判断（站内机柜）→ 平台与记录 → 告警到值班室</li>
+      <li>四步用图标或文字卡片讲清，客户不需要在照片里找设备</li>
+      <li>照片只负责“这是什么样的现场”，讲解交给右侧流程</li>
+    </ul>
+  </div>
+
+  <h2><span>4</span>你标注后怎么给我</h2>
+  <div class="deliver">
+    <div class="panel">
+      <h4>方式一：直接在图上画</h4>
+      <ul>
+        <li>用橙色虚线框画“覆盖区域”，橙色虚线画“巡检通道”</li>
+        <li>标签用深色胶囊 + 橙色编号，引线指向真实机柜或构架</li>
+        <li>发我原始尺寸（≥1920px），不要截图</li>
+        <li>另附一句每个编号的意思（4 条以内）</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4>方式二：只给我文字清单</h4>
+      <ul>
+        <li>例如用 06 站区全景：<code>① 相机覆盖左侧开关场 ② 站房控制室放边缘盒 ③ 机器人沿站内通道 ④ 覆盖到出线侧</code></li>
+        <li>或者只发一句“按你在演示页的 1–4 标”，我直接用同一版</li>
+        <li>其余 4 张保持原图，不再动</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="foot">图片：Wikimedia Commons，CC0（可商用、无需署名）；对客展示仍标「场景示意」，不写成公司自有项目案例。</p>
+</div>
+</body>
+</html>

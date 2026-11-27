@@ -1,0 +1,15 @@
+node_modules
+dist
+backend/data/messages.json
+.DS_Store
+*.local
+.env
+backend/.env
+
+# 本地/构建/密钥
+.tmp/
+.idea/
+.deploy/
+reference-images/
+*.zip
+*.tar.gz

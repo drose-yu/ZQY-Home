@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小知图标 · 云 + Logo 元素方案</title>
+<style>
+  :root {
+    --ink: #17181a;
+    --brand: #e2571e;
+    --paper: #fafaf7;
+    --line: rgba(23, 24, 26, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 32px 72px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  header { max-width: 1180px; margin: 0 auto 36px; }
+  h1 { margin: 0 0 10px; font-size: 26px; letter-spacing: 0.01em; }
+  header p { margin: 0; color: rgba(23, 24, 26, 0.62); font-size: 14px; line-height: 1.8; }
+  .grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .grid .round {
+    grid-column: 1 / -1;
+    margin: 18px 0 -6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(23, 24, 26, 0.42);
+  }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: #fff;
+    padding: 26px 26px 22px;
+    box-shadow: 0 24px 60px -46px rgba(23, 18, 12, 0.4);
+  }
+  .stage {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    min-height: 196px;
+    padding: 18px 4px 24px;
+    flex-wrap: wrap;
+  }
+  .fab {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 18px 40px -24px rgba(23, 18, 12, 0.45), 0 2px 8px rgba(23, 18, 12, 0.05);
+  }
+  .fab img { display: block; width: 72%; height: 72%; }
+  .s180 { width: 180px; height: 180px; }
+  .s80 { width: 80px; height: 80px; }
+  .s58 { width: 58px; height: 58px; }
+  .s40 { width: 40px; height: 40px; }
+  .s32 { width: 32px; height: 32px; }
+  .sizes { display: flex; align-items: flex-end; gap: 18px; }
+  .dark {
+    margin-top: 18px;
+    border-radius: 16px;
+    background: var(--ink);
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .dark .label { color: rgba(255, 255, 255, 0.56); font-size: 12px; margin-left: auto; }
+  h2 { margin: 6px 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: rgba(23, 24, 26, 0.6); font-size: 13px; line-height: 1.75; }
+  .note { max-width: 1180px; margin: 30px auto 0; color: rgba(23, 24, 26, 0.55); font-size: 13px; line-height: 1.9; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>小知图标 · 云 + Logo 元素方案</h1>
+  <p>四个方向把 <code>BrandLogo.vue</code> 的两个特征拆开融入：<strong>开口圆环</strong>和 <strong>Z 形折线</strong>。每个方案只用其中一个，避免元素堆叠；品牌橙只做小面积收尾。</p>
+</header>
+
+<main class="grid">
+  <h2 class="round">第一轮 · 环与折线各取其一</h2>
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案一"><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/01-cloud-orbit.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>01 云环</h2>
+    <p>logo 的开口圆环在外，云在环心，橙点落在缺口处。品牌识别最直接，结构也最稳。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案二"><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/02-cloud-z.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>02 云 Z</h2>
+    <p>用 logo 的 Z 折线在云内做一笔标记，落笔处留一个橙点。近看是“知”的折线感，远看仍是一朵云。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案三"><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/03-cloud-cradle.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>03 云托</h2>
+    <p>云在上，logo 的大圆弧从两侧向上兜住，像托盘或轨道，橙点落在弧端。动态感最强。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案四"><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/04-cloud-seal.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>04 云徽</h2>
+    <p>云内放一个小尺寸的 logo 开口环，缺口点橙。最像一个认证印章，细看才能发现 logo 的影子。</p>
+  </article>
+
+  <h2 class="round">第二轮 · 云主导 / logo 主导</h2>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案五"><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/05-cloud-tail.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>05 云签</h2>
+    <p>云下挂一段 logo 的折线当气泡尾，尾巴末端落一个橙点。一眼是对话气泡，再一眼才看到 Z 的折角。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案六"><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/06-cloud-solid.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>06 云章</h2>
+    <p>整朵云填品牌橙，Z 反白放在中间。对比最强、缩到 32px 也清楚，但页面上的橙色份量会明显变重。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案七"><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/07-cloud-base.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>07 云阶</h2>
+    <p>云浮在上，logo 的 Z 折线在下方当基座或地平线，橙点收在末端。最稳、最像徽标，但 Z 和云是分开的两笔。</p>
+  </article>
+
+  <article class="card">
+    <div class="stage">
+      <button class="fab s180" type="button" aria-label="方案八"><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+      <div class="sizes">
+        <button class="fab s80" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+        <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+        <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+        <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+      </div>
+    </div>
+    <div class="dark">
+      <button class="fab s58" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+      <button class="fab s40" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+      <button class="fab s32" type="button" aria-label=""><img src="bot-cloud-icons/08-cloud-orbit-ellipse.svg" alt=""></button>
+      <span class="label">深色底对照</span>
+    </div>
+    <h2>08 云轨</h2>
+    <p>一条倾斜的椭圆轨道绕云一圈，橙点是轨道上的运行点。比 01 的正圆更轻快，有“云在运行”的意思。</p>
+  </article>
+</main>
+
+<p class="note">
+  第一轮：<code>01-cloud-orbit.svg</code>、<code>02-cloud-z.svg</code>、<code>03-cloud-cradle.svg</code>、<code>04-cloud-seal.svg</code>；
+  第二轮：<code>05-cloud-tail.svg</code>、<code>06-cloud-solid.svg</code>、<code>07-cloud-base.svg</code>、<code>08-cloud-orbit-ellipse.svg</code>。
+  环与折线的比例参考 <code>frontend/src/components/BrandLogo.vue</code>；配色墨色 #17181A、品牌橙 #E2571E。选定后替换 <code>BotFab.vue</code> 的图标 SVG 即可。
+</p>
+</body>
+</html>
