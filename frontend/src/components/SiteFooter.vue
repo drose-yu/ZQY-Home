@@ -1,32 +1,8 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
 import BrandLogo from './BrandLogo.vue'
 import { businesses, company } from '../data/site'
 
 const year = new Date().getFullYear()
-const time = ref('')
-let timer = 0
-
-const clock = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Shanghai',
-  hour12: false,
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-})
-
-const tick = () => {
-  time.value = clock.format(new Date())
-}
-
-onMounted(() => {
-  tick()
-  timer = window.setInterval(tick, 1000)
-})
-
-onBeforeUnmount(() => {
-  window.clearInterval(timer)
-})
 </script>
 
 <template>
@@ -55,15 +31,6 @@ onBeforeUnmount(() => {
             <dd>{{ company.email }}</dd>
           </div>
         </dl>
-
-        <div class="footer-status">
-          <span class="live-dot" aria-hidden="true"></span>
-          <div class="footer-status__text">
-            <strong>杭州 <time>{{ time }}</time></strong>
-            <small>GMT+8 · 系统待命</small>
-          </div>
-          <span class="live-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        </div>
       </div>
 
       <nav class="footer-col" aria-label="业务方向">
@@ -88,7 +55,6 @@ onBeforeUnmount(() => {
         <RouterLink to="/contact" class="footer-cta">
           预约沟通 <span class="footer-cta__arrow" aria-hidden="true">→</span>
         </RouterLink>
-        <span class="footer-hours">工作日 9:00 – 18:00</span>
       </div>
     </div>
 

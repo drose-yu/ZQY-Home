@@ -116,7 +116,6 @@ onBeforeUnmount(() => {
       </section>
 
       <section v-if="item.detections" class="case-detect-section">
-        <SectionHeading eyebrow="检测内容" title="我们看什么、怎么标" />
         <div
           v-for="group in item.detections"
           :key="group.key"

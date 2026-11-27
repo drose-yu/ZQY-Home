@@ -248,6 +248,20 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="biz-showcase" v-reveal>
+      <div class="biz-swiper__pagination" aria-label="业务切换">
+        <button
+          v-for="(b, i) in businesses"
+          :key="b.id"
+          type="button"
+          class="biz-swiper__dot"
+          :class="{ 'is-active': i === activeReal }"
+          :aria-pressed="String(i === activeReal)"
+          @click="goTo(i)"
+        >
+          {{ b.short }}
+        </button>
+      </div>
+
       <div
         ref="viewportEl"
         class="biz-swiper"
@@ -288,20 +302,6 @@ onBeforeUnmount(() => {
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M9 5l7 7-7 7" />
           </svg>
-        </button>
-      </div>
-
-      <div class="biz-swiper__pagination" aria-label="业务切换">
-        <button
-          v-for="(b, i) in businesses"
-          :key="b.id"
-          type="button"
-          class="biz-swiper__dot"
-          :class="{ 'is-active': i === activeReal }"
-          :aria-pressed="String(i === activeReal)"
-          @click="goTo(i)"
-        >
-          {{ b.short }}
         </button>
       </div>
     </div>

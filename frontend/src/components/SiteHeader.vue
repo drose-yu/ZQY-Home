@@ -93,12 +93,6 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="utility-bar" :class="{ 'is-over-hero': overHero }">
-    <div class="container utility-inner">
-      <p class="utility-tagline">智能视觉 · 巡检机器人 · 企业级 AI · 全栈工程</p>
-    </div>
-  </div>
-
   <header
     class="site-header"
     :class="{ 'is-scrolled': scrolled, 'is-hidden': hidden, 'is-over-hero': overHero }"
