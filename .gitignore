@@ -13,3 +13,6 @@ backend/.env
 reference-images/
 *.zip
 *.tar.gz
+
+# 容器部署/密钥
+compose.env

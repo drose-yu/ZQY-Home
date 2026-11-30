@@ -1,0 +1,15 @@
+.git
+node_modules
+**/node_modules
+frontend/dist
+.tmp
+.deploy
+.idea
+reference-images
+backend/.env
+backend/data
+*.zip
+*.tar.gz
+*.ps1
+*.md
+.DS_Store

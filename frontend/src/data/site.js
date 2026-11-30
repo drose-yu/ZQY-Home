@@ -267,19 +267,19 @@ export const cases = [
         desc: '先按柜体定位表计与指示器件，再读取指针读数、开关位置和指示灯状态，替代人工逐柜抄录',
         items: [
           {
-            src: '/images/substation/detect/meter-01-operation-cabinet.webp',
+            src: '/images/substation/detect/meter-01-operation-cabinet-2.webp',
             label: '操作柜',
-            caption: '粉框标出两处就地操作柜，核对柜体、柜门与标签',
+            caption: '蓝框为就地操作柜区域，核对柜体、柜门与铭牌',
           },
           {
-            src: '/images/substation/detect/meter-02-meter-cabinet.webp',
+            src: '/images/substation/detect/meter-02-meter-cabinet-2.webp',
             label: '表计柜',
-            caption: '紫框标出三处表计柜，读取柜面表计与铭牌',
+            caption: '粉框标出表计柜，读取柜面表计与铭牌',
           },
           {
-            src: '/images/substation/detect/meter-03-synchroscope.webp',
+            src: '/images/substation/detect/meter-03-synchroscope-2.webp',
             label: '同步表与指示灯',
-            caption: '黄框为各表盘，绿框为同步表区域，青框为指示灯，读取指针与灯态',
+            caption: '绿框为各同步表盘，黄框为指示灯，读取指针与灯态',
           },
         ],
       },
@@ -287,27 +287,27 @@ export const cases = [
         key: 'defect',
         title: '外观缺陷',
         desc: '对绝缘子、金具和箱体做外观检查，识别破损、裂纹、锈蚀与异物，按类别回传告警',
+        cols: 2,
         items: [
           {
-            src: '/images/substation/detect/defect-01-insulator-break.webp',
+            src: '/images/substation/detect/defect-01-insulator-break-2.webp',
             label: '绝缘子破损',
-            caption: '紫框标出绝缘子串，红框为破损伞裙',
+            caption: '青框标出绝缘子串，检查伞裙与金具是否破损',
           },
           {
-            src: '/images/substation/detect/defect-02-rust-fittings.webp',
+            src: '/images/substation/detect/defect-02-rust-fittings-2.webp',
             label: '金具锈蚀',
-            caption: '绿框为锈蚀点，黄框为大盖锈蚀，左侧为原图对照',
+            caption: '粉框标出锈蚀金具，核对锈蚀程度',
           },
           {
-            src: '/images/substation/detect/defect-03-insulator-rust.webp',
+            src: '/images/substation/detect/defect-03-insulator-rust-2.webp',
             label: '绝缘子锈蚀',
-            caption: '紫框标出绝缘子串，绿框为锈蚀位置',
+            caption: '画面为绝缘子串与钢架，关注金具与连接处的锈蚀',
           },
           {
-            src: '/images/substation/detect/defect-04-crack.webp',
+            src: '/images/substation/detect/defect-04-crack-2.webp',
             label: '裂纹',
-            caption: '青线为裂纹走向，适用于法兰、金具等金属件',
-            wide: true,
+            caption: '橙框为裂纹关注区域，适用于法兰、金具等金属件',
           },
         ],
       },
@@ -363,17 +363,17 @@ export const cases = [
         desc: '识别腐蚀、锈蚀流痕与漆面剥落，按位置和面积记录，判断是否需要除锈补漆',
         items: [
           {
-            src: '/images/production/detect/corrosion-nut.webp',
+            src: '/images/production/detect/corrosion-nut-2.webp',
             label: '腐蚀',
-            caption: '红框为腐蚀区域，蓝框标注螺母就位，用于核对紧固状态',
+            caption: '粉线为腐蚀区域，蓝框标注螺母就位，用于核对紧固状态',
           },
           {
-            src: '/images/production/detect/paint-peeling.webp',
+            src: '/images/production/detect/paint-peeling-2.webp',
             label: '漆面剥落',
-            caption: '黄框为漆层剥落区域，露出底材与铁锈',
+            caption: '黄框为漆层剥落区域，小框标出铁锈，露出底材',
           },
           {
-            src: '/images/production/detect/rust-bleed.webp',
+            src: '/images/production/detect/rust-bleed-2.webp',
             label: '锈蚀流痕',
             caption: '粉框为锈水从接缝向下流淌的范围',
           },
@@ -386,14 +386,14 @@ export const cases = [
         cols: 2,
         items: [
           {
-            src: '/images/production/detect/crack.webp',
+            src: '/images/production/detect/crack-2.webp',
             label: '裂缝',
-            caption: '绿线沿裂缝走向勾画，记录起止位置与长度',
+            caption: '青框标出裂缝位置，记录起止与长度',
           },
           {
-            src: '/images/production/detect/riveted-plate.webp',
+            src: '/images/production/detect/riveted-plate-2.webp',
             label: '铆接钢板',
-            caption: '白框为铆接钢板整体，用于核对铆钉数量与排布',
+            caption: '粉框为铆接钢板整体，用于核对铆钉数量与排布',
           },
         ],
       },
@@ -463,19 +463,19 @@ export const cases = [
         desc: '逐人核对安全帽、反光服与安全带，同时识别打电话等违规行为，按区域和班次归档',
         items: [
           {
-            src: '/images/chemical/detect/ppe-01-phone.webp',
-            label: '穿戴与行为',
-            caption: '橙框为安全帽，青框为反光服，绿标为打电话行为',
+            src: '/images/chemical/detect/ppe-01-phone-2.webp',
+            label: '穿戴核对',
+            caption: '蓝框为人员，紫框为安全帽，粉框为安全服，另标出未穿安全服人员',
           },
           {
-            src: '/images/chemical/detect/ppe-02-workers.webp',
+            src: '/images/chemical/detect/ppe-02-workers-2.webp',
             label: '安全帽与反光服',
-            caption: '黄框标注安全帽，青框标注反光服，两人均按规范佩戴',
+            caption: '蓝框标注人员，粉框标注安全服，逐人核对穿戴',
           },
           {
-            src: '/images/chemical/detect/ppe-03-height-work.webp',
+            src: '/images/chemical/detect/ppe-03-height-work-2.webp',
             label: '高处作业巡检',
-            caption: '黄框为安全帽与安全带，青框为反光服，蓝标指出未穿反光服人员',
+            caption: '蓝框标出架上人员，粉框标出安全服，逐人核对高处作业穿戴',
           },
         ],
       },
@@ -486,14 +486,14 @@ export const cases = [
         cols: 2,
         items: [
           {
-            src: '/images/chemical/detect/env-01-oil.webp',
-            label: '油污沾染',
-            caption: '绿圈为密封面，粉框为油污沾染范围',
+            src: '/images/chemical/detect/env-01-oil-2.webp',
+            label: '油污泄露',
+            caption: '绿框标出油污泄露与积液范围',
           },
           {
-            src: '/images/chemical/detect/env-02-fire.webp',
+            src: '/images/chemical/detect/env-02-fire-2.webp',
             label: '明火与烟雾',
-            caption: '绿框为明火位置，黄框为烟雾扩散范围',
+            caption: '黄框为烟雾扩散范围，青框为明火位置',
           },
         ],
       },
@@ -513,7 +513,7 @@ export const cases = [
       {
         key: 'platform',
         title: '站台区域',
-        desc: '识别跌倒、越线、站台门状态与缝隙异物，事件触发后自动留存前后画面',
+        desc: '识别跌倒、越线、站台门状态与站台缝隙，事件触发后自动留存前后画面',
         cols: 2,
         items: [
           {
@@ -522,19 +522,19 @@ export const cases = [
             caption: '青框标注跌倒人员，粉框为到场工作人员，触发后留存前后画面',
           },
           {
-            src: '/images/metro/detect/gap-object.webp',
-            label: '缝隙异物',
-            caption: '黄框标出站台缝隙，紫框为缝隙内异物',
+            src: '/images/metro/detect/gap-object-2.webp',
+            label: '站台缝隙',
+            caption: '黄框勾出列车与站台门之间的缝隙，监测缝隙异物与人员越界',
           },
           {
-            src: '/images/metro/detect/platform-door.webp',
+            src: '/images/metro/detect/platform-door-2.webp',
             label: '站台门状态',
-            caption: '粉框标出站台门，绿线为警戒黄线',
+            caption: '绿框标出整组站台门，青线勾出候车警戒线',
           },
           {
-            src: '/images/metro/detect/cross-line.webp',
+            src: '/images/metro/detect/cross-line-2.webp',
             label: '越过警戒线',
-            caption: '青框为候车人员，绿线为警戒黄线，脚部越线即告警',
+            caption: '蓝框标出候车人员，青线为警戒线，脚部越线即告警',
           },
         ],
       },
@@ -545,14 +545,14 @@ export const cases = [
         cols: 2,
         items: [
           {
-            src: '/images/metro/detect/water.webp',
+            src: '/images/metro/detect/water-2.webp',
             label: '通道积水',
-            caption: '青框为积水范围，覆盖通道与闸机前区域',
+            caption: '粉框标出站厅出口积水范围',
           },
           {
-            src: '/images/metro/detect/tunnel-staff.webp',
+            src: '/images/metro/detect/tunnel-staff-2.webp',
             label: '隧道人员',
-            caption: '粉框为轨行区作业人员，用于核对作业时段与授权',
+            caption: '蓝框标出隧道作业人员，紫框为安全帽，粉框为安全服，核对作业时段与穿戴',
           },
         ],
       },
